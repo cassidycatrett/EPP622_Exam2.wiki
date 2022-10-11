@@ -1,6 +1,6 @@
 # Running Skewer
 Skewer is a quick and accurate trimmer for next-generation sequencing paired-end reads. 
-[[[skewer github(https://github.com/relipmoc/skewer)]]
+[skewer github[ (https://github.com/relipmoc/skewer)
 
 ## Preparing our data
 We need to navigate back to our personal exam 2 directory `cd /pickett_shared/teaching/EPP622_Fall2022/analysis_test2/ccatrett` so that we can create and navigate to a new directory to where we will run skewer.
