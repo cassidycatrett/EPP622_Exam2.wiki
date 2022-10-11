@@ -1,6 +1,6 @@
 # FastQC Analysis
-## Preparing files
 
+## Preparing files
 After we navigate to our personal exam 2 directory, `/pickett_shared/teaching/EPP622_Fall2022/analysis_test2/ccatrett`, we need to make a directory where we will run our fastqc analyses and then navigate to that new directory.
 
 
@@ -31,7 +31,6 @@ fastqc -v
 ```
 From this, we see that we are using FASTQC v0.11.9.
 
-
 Once we know this, we will run a fastqc for all of our samples in this directory with the use of a wild card `*`. 
 
 ```
@@ -43,7 +42,6 @@ This will give us a zip and html file. We can `scp` them to our local device and
 cd /Users/cassidycatrett/Desktop/EPP_622/Assignments 
 scp 'ccatrett@sphinx.ag.utk.edu:/pickett_shared/teaching/EPP622_Fall2022/analysis_test2/ccatrett/fast_qc/*html' ./
 ```
-
 
 ## Checking the FastQC Files
 Now that the html files are on your local device, we can open the files and see how many sequences and the sequence length. In looking at these, the sequences appear to be high quality and that should remain to be the same case as we continue working with these samples. Looking at this output aids us in created out filtering and trimming parameters later on.
