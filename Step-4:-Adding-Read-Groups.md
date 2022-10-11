@@ -28,9 +28,9 @@ samtools index <samplename>-sorted.RG.bam
 ```
 ... but we can do this all in one step for all samples with a for loop like this.
 ```
-for picto in *-sorted.bam
+for d in *-sorted.bam
 do
-    BASE=$( basename $picto | sed 's/-sorted.bam//g')
+    BASE=$( basename $d | sed 's/-sorted.bam//g')
     echo $BASE
     
     java -jar /pickett_shared/software/picard-2.27.4/picard.jar AddOrReplaceReadGroups \
@@ -72,9 +72,9 @@ Now, we can run `gatk` on our samples. Here's how we could do that for one sampl
 ```
 But since we have multiple samples, here's a for loop so we can do it all at once.
 ```
-for vcf in *-sorted.RG.bam
+for y in *-sorted.RG.bam
 do
- BASE=$( basename $vcf | sed 's/-sorted.RG.bam//g')
+ BASE=$( basename $y | sed 's/-sorted.RG.bam//g')
 echo $BASE
 
 /pickett_shared/software/gatk-4.2.6.1/gatk HaplotypeCaller \
@@ -96,9 +96,9 @@ bcftools stats <samplename>.vcf > <samplename>.vcf.stats.txt
 ```
 ... but to run it on all samples, we can run this. 
 ```
-for bcfstats in *.vcf
+for t in *.vcf
 do
-    BASE=$( basename $bcfstats | sed 's/.vcf//g')
+    BASE=$( basename $t | sed 's/.vcf//g')
     echo $BASE
 
     bcftools stats $BASE.vcf > $BASE-vcf_stats.txt
