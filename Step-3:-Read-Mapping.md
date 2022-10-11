@@ -49,9 +49,9 @@ solenopsis_genome_index/UNIL_Sinv_3.0.fasta \
 
 Again, this is clunky and time consuming. We can write a for loop to run this on all of our samples at once.
 ```
-for b in *trimmed.fastq
+for file in *trimmed.fastq
 do
-    BASE=$( basename $b | sed 's/-trimmed.fastq//g')
+    BASE=$( basename $file | sed 's/-trimmed.fastq//g')
     echo $BASE
 
     bwa mem -t 3 \
@@ -71,9 +71,9 @@ samtools flagstat <samplename>_-sorted.bam > <samplename>-sorted.stats
 
 However, we have more than one sample so we can, once again, write a for loop to run this on all samples at once.
 ```
-for stfs in *-sorted.bam
+for  in *-sorted.bam
 do
-    BASE=$( basename $stfs | sed 's/-sorted.bam//g')
+    BASE=$( basename $stats | sed 's/-sorted.bam//g')
     echo $BASE
 
     samtools flagstat $BASE-sorted.bam > $BASE-sorted.stats
