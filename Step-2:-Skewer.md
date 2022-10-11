@@ -19,7 +19,10 @@ Skewer is loaded locally on sphinx so we do not have to use `spack` to load this
 ```
 In this, the following flags were used
 > -t: number of threads
+>
 > -l: minimum sequence length we want to keep
+>
 > -Q: minimum mean quality score (Phred) of the sequence across the entire read
+>
 > -x: 3' end adapter sequence
 
