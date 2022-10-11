@@ -19,22 +19,22 @@ Now we need to navigate back to one directory.
 cd ..
 ```
 
-We now need to soft link to our trimmed files.
+We now need to soft link our trimmed files.
 ```
 ln -s /pickett_shared/teaching/EPP622_Fall2022/analysis_test2/ccatrett/skewer/*trimmed.fastq .
 ```
 
 ## Loading, Running, and Interpreting BWA
 
-We will use `spack` to load our software for read mapping. Because we are using `bwa`, we need `samtools`. To load this `samtools` package, I am including the version we need in the command.
+We will use `spack` to load our software for read mapping. Because we are using BWA, we need samtools. To load this samtools package, I am including the version we need in the command.
 ```
 spack load bwa
 spack load samtools@1.9%gcc@8.4.1
 ```
-We load `bwa` to actually run the analysis and our output from this is in a SAM file. Because of this, we need `samtools` so that we can convert these SAM files to BAM files so that we can actually see our stats. 
+We load BWA to actually run the analysis and our output from this is in a SAM file. Because of this, we need samtools so that we can convert these SAM files to BAM files so that we can actually see our stats. 
 
 
-To run `bwa` on one sample, we can use this code.
+To run BWA on one sample, we can use this code.
 ```
 bwa mem -t 3 \
 solenopsis_genome_index/UNIL_Sinv_3.0.fasta \
@@ -62,7 +62,7 @@ do
 done
 ```
 
-We can check that this ran successfully with `ls`. Once we know that this successfully created our files, we run `samtools` to get our stats. To do this with one sample, we would run this code.
+We can check that this ran successfully with `ls`. Once we know that this successfully created our files, we run samtools to get our stats. To do this with one sample, we would run this code.
 ```
 samtools flagstat <samplename>_-sorted.bam > <samplename>-sorted.stats
 ```
@@ -78,7 +78,7 @@ do
 done
 ```
 
-Once we have our stats files, we want to view them to get our needed information. We can use `cat` to do this. When we do this, we will see a percentage for how many are mapped. However, this percentage is not accurate since `bwa` only counts reads that map to the reference as input reads. We can fix this by using `bc` and some simple math. We can `cat` our files one by one like this:
+Once we have our stats files, we want to view them to get our needed information. We can use `cat` to do this. When we do this, we will see a percentage for how many are mapped. However, this percentage is not accurate since `BWA only counts reads that map to the reference as input reads. We can fix this by using `bc` and some simple math. We can `cat` our files one by one like this:
 ```
 cat <samplename>_sorted.stats
 ```
@@ -97,7 +97,7 @@ Once we do this, we can make note of our mapped and supplementary reads.
 >
 >SRR6922236-sorted.stats:922747 - mapped, 1446 - supplementary
 
-Now that we know our mapped and supplementary reads, we can load `bc` since we know `bwa` is inaccurate and look at our trimmed samples. Like with `samtools` I am going to include the version information when I load this.
+Now that we know our mapped and supplementary reads, we can load `bc` since we know BWA is inaccurate and look at our trimmed samples. Like with samtools, I am going to include the version information when I load this.
 ```
 spack load bc%gcc@8.4.1
 ```
@@ -127,7 +127,7 @@ SRR6922236
 928913
 ```
 
-These number we get will be used as our denominator when trying to determine what percentage of reads mapped. Our numerator would be the total mapped number we got after looking at our stats file with the `cat` command. For example, this is what that would look like
+These numbers we get will be used as our denominator when trying to determine what percentage of reads mapped. Our numerator would be the total mapped number we got after looking at our stats file with the `cat` command. For example, this is what that would look like
 >SRR6922141: 1,051,910 / 1,068,311 * 100 = 98.47%
 >
 >SRR6922185: 1,225,386 / 1,254,903 * 100 = 97.65%
