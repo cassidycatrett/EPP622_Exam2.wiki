@@ -8,8 +8,13 @@ mkdir fast_qc
 cd fast_qc
 ```
 
-We then need to create a soft link to our samples files
+We then need to create a soft link to our sample files so that they will be in our new directory. 
 
 
+```
+ln -s /pickett_shared/teaching/EPP622_Fall2022/raw_data/solenopsis_invicta_test2/*.fastq .
+#Check that the files were linked by using an ls command
+ls
+```
 
-
+Once we have our
