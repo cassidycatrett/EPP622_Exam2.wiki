@@ -1,5 +1,5 @@
 # Running Skewer
-Skewer is a quick and accurate trimmer for next-generation sequencing paired-end reads. 
+Skewer is a quick and accurate trimmer for next-generation sequencing paired-end reads. Some features it has include detecting and removing adapter sequences and trimming based on quality scores.
 
 [skewer github](https://github.com/relipmoc/skewer)
 
