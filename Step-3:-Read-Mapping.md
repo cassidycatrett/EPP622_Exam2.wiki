@@ -87,6 +87,7 @@ cat <samplename>_sorted.stats
 grep "" *.stats > stats_files.txt
 cat stats_files.txt
 ```
+
 Once we do this, we can make note of our mapped and supplementary reads.
 >SRR6922141-sorted.stats:1051910 - mapped, 3160 - supplementary
 >
@@ -96,7 +97,7 @@ Once we do this, we can make note of our mapped and supplementary reads.
 >
 >SRR6922236-sorted.stats:922747 - mapped, 1446 - supplementary
 
-Now that we know our mapped and supplementary reads, we can load `bc` since we know `bwa` is inaccurate and look at our trimmed samples.
+Now that we know our mapped and supplementary reads, we can load `bc` since we know `bwa` is inaccurate and look at our trimmed samples. Like with `samtools` I am going to include the version information when I load this.
 ```
 spack load bc%gcc@8.4.1
 ```
