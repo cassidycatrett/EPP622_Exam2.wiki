@@ -13,7 +13,7 @@ ln -s /pickett_shared/teaching/EPP622_Fall2022/raw_data/solenopsis_invicta_test2
 ```
 
 ## Run Skewer
-Skewer is loaded locally on sphinx so we do not have to use `spack` to load this software, Instead, we can go ahead and run skewer on our samples. If we only have one sample we want to run skewer on, we can use this code. 
+Skewer is loaded locally on sphinx so we do not have to use `spack` to load this. Instead, we can go ahead and run skewer on our samples. If we only have one sample we want to run skewer on, we can use this code. 
 ```
 /sphinx_local/software/skewer/skewer -t 2 -l 94 -x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG -Q 30 <your subset> -o <outfile name>
 ```
@@ -38,7 +38,7 @@ do
     /sphinx_local/software/skewer/skewer -t 2 -l 95 -x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG -Q 30 $file -o $BASE
 done
 ```
-We know that our for loop is running when we see progress bars changing as it goes through each sample. Our output files from this should end in -trimmed.log and -trimmed.fastq. With these -trimmed.fastq files, we can run a fastqc on them and then `scp' them to our local device to inspect them.
+We know that our for loop is running when we see progress bars changing as it goes through each sample. Our output files from this should end in -trimmed.log and -trimmed.fastq. With these -trimmed.fastq files, we can run a fastqc on them and then `scp` them to our local device to inspect them.
 
 We may need to load fastqc again if we closed out of our terminal or if the session timed out. If it hasn't been very long since fastqc was originally loaded, this step can be skipped.
 ```
