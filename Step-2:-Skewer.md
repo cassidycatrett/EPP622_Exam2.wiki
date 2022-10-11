@@ -33,9 +33,9 @@ When we run this, we can see that we are running Skewer v0.2.2.
 
 Running this program on one sample at a time is a clunky and time consuming task. We can instead write a for loop so that we can run this on all of our samples at once.
 ```
-for file in *.fastq
+for c in *.fastq
 do
-    BASE=$( basename $file | sed 's/_1.fastq//g')
+    BASE=$( basename $c | sed 's/_1.fastq//g')
     echo $BASE
 
     /sphinx_local/software/skewer/skewer -t 2 -l 95 -x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG -Q 30 $file -o $BASE
