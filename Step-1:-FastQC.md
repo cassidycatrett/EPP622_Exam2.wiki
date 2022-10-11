@@ -18,7 +18,6 @@ ls
 ```
 
 ##Running FastQC
-
 Once we have our files linked over, we need to load our software for `fastqc`. To do this, we will use `spack`. 
 
 
