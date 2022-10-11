@@ -27,6 +27,3 @@ Side note: anywhere `ccatrett` is stated, this can be substituted with your user
 [[Step 4: Adding Read Groups]]
 - Here we will add read groups using Picard Tools.
 - We will also use GATK to make VCFs and GVCFs.
-
-[[Step 5: Variant Filtration]]
-- Here we will use GATK to combine GVCFs and filter our variants.
