@@ -50,11 +50,11 @@ We can then run the fastqc on our trimmed samples.
 fastqc *trimmed.fastq
 ```
 
-This will, again, give us a zip and html file. We can `scp` them to our local device and analyze these new files. Open a new terminal that goes to your local device and navigate to your desired directory. I am putting these into `/Users/cassidycatrett/Desktop/EPP_622/Assignments`, but you can put them anywhere on your local devicve.
+This will, again, give us a zip and html file. We can `scp` them to our local device and analyze these new files. Open a new terminal that goes to your local device and navigate to your desired directory. I am putting these into `/Users/cassidycatrett/Desktop/EPP_622/Assignments`, but you can put them anywhere on your local device.
 ```
 cd /Users/cassidycatrett/Desktop/EPP_622/Assignments
 scp 'ccatrett@sphinx.ag.utk.edu:/pickett_shared/teaching/EPP622_Fall2022/analysis_test2/ccatrett/skewer/*html' ./
 ```
-
+## Assessing
 
 
