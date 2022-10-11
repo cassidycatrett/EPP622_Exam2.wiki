@@ -109,7 +109,8 @@ If we wanted to run this on one sample, we can use this...
 echo $(cat <samplename>-trimmed.fastq | wc -l)/4 | bc
 ```
 ... but we have multiple samples to run it on so we'll use this for loop instead.
-```for i in *.fastq
+```
+for i in *.fastq
 do
     BASE=$( basename $i | sed 's/-trimmed.fastq//g')
     echo $BASE
