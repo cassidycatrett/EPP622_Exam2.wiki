@@ -1,5 +1,6 @@
 # Using GATK for SNP/Indel Calling
 ## GATK
+We are going to follow [GATK Best Practices](https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels-) to add read groups to our samples.
 
 ## Prepping for GATK
 We will need to be in our `bwa` directory for these first few steps. To check this, use `pwd` so see your file path and it should print out something like this `/pickett_shared/teaching/EPP622_Fall2022/analysis_test2/ccatrett/bwa`. Once we have ensured we are in the right directory, we need to load java v11.0.08 and samtools v1.9. 
@@ -135,6 +136,9 @@ nano SRR6922141.vcf
 ```
 
 ## IGV
+
+[IGV software](https://software.broadinstitute.org/software/igv/download)
+
 Now that we have our .vcf files, IGV can be used for us to visualize where our variants are when compared to our reference genome. To do this, we will need to `scp` several things to our local device. 
 - reference genome
 - indexed reference genome (.fai)
