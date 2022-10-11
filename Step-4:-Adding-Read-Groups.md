@@ -124,9 +124,11 @@ Now that we have our .vcf files, IGV can be used for us to visualize where our v
 Once these are on our local device, we can open IGV and input our information. IGV allows us to visualize genomic information and interact with it. This is beneficial because we can see if the SNPs from our .vcf files are supported by what we can see in IGV. Once we do this, we can find examples of read realignment by GATK.
 
 **Loading a genome to IGV**
+
 We can load a genome into IGV by going to _Genomes > Load Genome from File_ and select our genome. Once this is done, IGV will remember this genome. 
 
 **Loading BAM files and genome annotation**
+
 To look at our sample, we can go to _File > Load from File_ and select one or more BAM files to load. Once these are uploaded, we can zoom in to see where SNPs are located. 
 
 
