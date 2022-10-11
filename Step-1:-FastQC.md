@@ -38,8 +38,9 @@ Once we know this, we will run a fastqc for all of our samples in this directory
 fastqc *.fastq
 ```
 
-This will give us a zip and html file for each sample. We can analyze our results from the html files by copying them to our local device. To do this, open a new terminal to your local device and utilize a `scp`. 
+This will give us a zip and html file. We can `scp` them to our local device and analyze these new files. Open a new terminal that goes to your local device and navigate to your desired directory. I am putting these into `/Users/cassidycatrett/Desktop/EPP_622/Assignments`, but you can put them anywhere on your local device.
 ```
+cd /Users/cassidycatrett/Desktop/EPP_622/Assignments 
 scp 'ccatrett@sphinx.ag.utk.edu:/pickett_shared/teaching/EPP622_Fall2022/analysis_test2/ccatrett/fast_qc/*html' ./
 ```
 
