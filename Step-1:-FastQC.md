@@ -17,4 +17,18 @@ ln -s /pickett_shared/teaching/EPP622_Fall2022/raw_data/solenopsis_invicta_test2
 ls
 ```
 
-Once we have our
+Once we have our files linked over, we need to load our software for `fastqc`. To do this, we will use `spack`. 
+
+
+```
+spack load fastqc
+```
+
+
+Once fastqc is loaded, we need to check the version number. 
+```
+fastqc -v
+```
+From this, we see that we are using FASTQC v0.11.9.
+
+
