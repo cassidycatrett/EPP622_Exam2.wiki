@@ -112,29 +112,6 @@ spack load nano
 nano stats_files.txt
 ```
 
-## GATK for a .g.vcf
-Since we have a vcf, we want to call SNPs and indels using a GVCF mode. This allows us to have a record of each gene and whether a variant was called at that position or not. Our files from this will be larger and more clunky but we will be able to get some good information from it. Using this for loop, we will be able to run `gatk` on all of our samples and align them as well.
-```
-for gvcf in *-sorted.RG.bam
-do
-    BASE=$( basename $gvcf | sed 's/-sorted.RG.bam*//g' )
-    echo $BASE
-
-    /pickett_shared/software/gatk-4.2.6.1/gatk HaplotypeCaller \
-    -R UNIL_Sinv_3.0.fasta \
-    -I $BASE-sorted.RG.bam \
-    -O $BASE.g.vcf \
-    -ERC GVCF \
-    -bamout $BASE-sorted.RG.realigned.bam
-done
-```
-
-As stated earlier, the resulting files from this are big and clunky, so we are only going to check one file. `spack load nano` will need to be done if it hasn't already been done at this point so that we can visualize our sample using `nano`.
-```
-tail SRR6922141.g.vcf
-nano SRR6922141.vcf
-```
-
 ## IGV
 
 [IGV software](https://software.broadinstitute.org/software/igv/download)
@@ -142,9 +119,7 @@ nano SRR6922141.vcf
 Now that we have our .vcf files, IGV can be used for us to visualize where our variants are when compared to our reference genome. To do this, we will need to `scp` several things to our local device. 
 - reference genome
 - indexed reference genome (.fai)
-- reads that have read groups and have been sorted (-sorted.RG.bam)
-- reads that have read groups, been sorted, and been aligned (-sorted.RG.realigned.bam)
-- reads that have read groups, been sorted, been aligned, and been indexed (-sorted.RG.realigned.bam.bai)
+- reads that have read groups and have been sorted (-sorted.RG.bam and -sorted.RG.bam.bai)
 
 Once these are on our local device, we can open IGV and input our information. IGV allows us to visualize genomic information and interact with it. This is beneficial because we can see if the SNPs from our .vcf files are supported by what we can see in IGV. Once we do this, we can find examples of read realignment by GATK.
 
