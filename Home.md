@@ -17,12 +17,16 @@ Side note: anywhere `ccatrett` is stated, this can be substituted with your user
 
 [[Step 1: FastQC]]
 - Here we will get fastq files and run a FastQC analysis.
+
 [[Step 2: Skewer]]
 - Here we will use skewer to filter and trim our samples. 
+
 [[Step 3: Read Mapping]]
 - Here we will map our reads back to the reference genome.
+
 [[Step 4: Adding Read Groups]]
 - Here we will add read groups using Picard Tools.
 - We will also use GATK to make VCFs and GVCFs.
+
 [[Step 5: Variant Filtration]]
 - Here we will use GATK to combine GVCFs and filter our variants.
