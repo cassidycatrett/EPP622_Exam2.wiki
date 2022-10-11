@@ -1,4 +1,6 @@
 # Read Mapping
+Here we will map reads back to a reference genome using [bwa](https://bio-bwa.sourceforge.net/). 
+
 ## Prepping for Burrows-Wheeler Alignment (BWA)
 
 We need to navigate back to our personal exam 2 directory `cd /pickett_shared/teaching/EPP622_Fall2022/analysis_test2/ccatrett` so that we can create and navigate to a new directory to where we will map our reads.
