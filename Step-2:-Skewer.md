@@ -26,3 +26,35 @@ In this, the following flags were used
 >
 > -x: 3' end adapter sequence
 
+When we run this, we can see that we are running Skewer v0.2.2.
+
+Running this program on one sample at a time is a clunky and time consuming task. We can instead write a for loop so that we can run this on all of our samples at once.
+```
+for file in *.fastq
+do
+    BASE=$( basename $file | sed 's/_1.fastq//g')
+    echo $BASE
+
+    /sphinx_local/software/skewer/skewer -t 2 -l 95 -x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG -Q 30 $file -o $BASE
+done
+```
+We know that our for loop is running when we see progress bars changing as it goes through each sample. Our output files from this should end in -trimmed.log and -trimmed.fastq. With these -trimmed.fastq files, we can run a fastqc on them and then `scp' them to our local device to inspect them.
+
+We may need to load fastqc again if we closed out of our terminal or if the session timed out. If it hasn't been very long since fastqc was originally loaded, this step can be skipped.
+```
+spack load fastqc
+```
+
+We can then run the fastqc on our trimmed samples.
+```
+fastqc *trimmed.fastq
+```
+
+This will, again, give us a zip and html file. We can `scp` them to our local device and analyze these new files. Open a new terminal that goes to your local device and navigate to your desired directory. I am putting these into `/Users/cassidycatrett/Desktop/EPP_622/Assignments`, but you can put them anywhere on your local devicve.
+```
+cd /Users/cassidycatrett/Desktop/EPP_622/Assignments
+scp 'ccatrett@sphinx.ag.utk.edu:/pickett_shared/teaching/EPP622_Fall2022/analysis_test2/ccatrett/skewer/*html' ./
+```
+
+
+
