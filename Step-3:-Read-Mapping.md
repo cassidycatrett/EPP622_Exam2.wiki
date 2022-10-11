@@ -49,9 +49,9 @@ solenopsis_genome_index/UNIL_Sinv_3.0.fasta \
 
 Again, this is clunky and time consuming. We can write a for loop to run this on all of our samples at once.
 ```
-for file in *trimmed.fastq
+for a in *trimmed.fastq
 do
-    BASE=$( basename $file | sed 's/-trimmed.fastq//g')
+    BASE=$( basename $a | sed 's/-trimmed.fastq//g')
     echo $BASE
 
     bwa mem -t 3 \
@@ -71,9 +71,9 @@ samtools flagstat <samplename>_-sorted.bam > <samplename>-sorted.stats
 
 However, we have more than one sample so we can, once again, write a for loop to run this on all samples at once.
 ```
-for  in *-sorted.bam
+for s in *-sorted.bam
 do
-    BASE=$( basename $stats | sed 's/-sorted.bam//g')
+    BASE=$( basename $s | sed 's/-sorted.bam//g')
     echo $BASE
 
     samtools flagstat $BASE-sorted.bam > $BASE-sorted.stats
@@ -109,9 +109,9 @@ If we wanted to run this on one sample, we can use this...
 echo $(cat <samplename>-trimmed.fastq | wc -l)/4 | bc
 ```
 ... but we have multiple samples to run it on so we'll use this for loop instead.
-```for trims in *.fastq
+```for i in *.fastq
 do
-    BASE=$( basename $trims | sed 's/-trimmed.fastq//g')
+    BASE=$( basename $i | sed 's/-trimmed.fastq//g')
     echo $BASE
     echo $(cat $BASE-trimmed.fastq | wc -l)/4 | bc
 done
@@ -138,4 +138,4 @@ These numbers we get will be used as our denominator when trying to determine wh
 >
 >SRR6922236: 922,747 / 928,913 * 100 = 99.34%
 
-The main thing to take away from getting these percentages is that we can see that we've, for the most part, done everything correctly. Since a majority of our reads can be mapped back to the reference genome, our filtering parameteres worked and we do not have to revisit that step. Knowing this, we can go on and use these files in the future. 
+The main thing to take away from getting these percentages is that we can see that we've, for the most part, done everything correctly. Since a majority of our reads can be mapped back to the reference genome, our filtering parameters worked and we do not have to revisit that step. Knowing this, we can go on and use these files in the future. 
