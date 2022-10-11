@@ -55,6 +55,6 @@ This will, again, give us a zip and html file. We can `scp` them to our local de
 cd /Users/cassidycatrett/Desktop/EPP_622/Assignments
 scp 'ccatrett@sphinx.ag.utk.edu:/pickett_shared/teaching/EPP622_Fall2022/analysis_test2/ccatrett/skewer/*html' ./
 ```
-## Assessing
 
-
+## Checking the FastQC Files
+After opening the trimmed html files, we can see that all the reads are over Q30. We did not lose a majority of our reads so we can proceed with these samples. If there are issues later on, we can come back to this step and change our parameters but since everything looks normal we can keep going.
