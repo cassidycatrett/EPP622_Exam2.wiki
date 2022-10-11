@@ -26,15 +26,15 @@ ln -s /pickett_shared/teaching/EPP622_Fall2022/analysis_test2/ccatrett/skewer/*t
 
 ## Loading, Running, and Interpreting BWA
 
-We will use `spack` to load our software for read mapping. Because we are using BWA, we need samtools. To load this samtools package, I am including the version we need in the command.
+We will use `spack` to load our software for read mapping. Because we are using `bwa`, we need `samtools`. To load this `samtools` package, I am including the version we need in the command.
 ```
 spack load bwa
 spack load samtools@1.9%gcc@8.4.1
 ```
-We load BWA to actually run the analysis and our output from this is in a SAM file. Because of this, we need samtools so that we can convert these SAM files to BAM files so that we can actually see our stats. 
+We load `bwa` to actually run the analysis and our output from this is in a SAM file. Because of this, we need `samtools` so that we can convert these SAM files to BAM files so that we can actually see our stats. 
 
 
-To run BWA on one sample, we can use this code.
+To run `bwa` on one sample, we can use this code.
 ```
 bwa mem -t 3 \
 solenopsis_genome_index/UNIL_Sinv_3.0.fasta \
@@ -62,7 +62,7 @@ do
 done
 ```
 
-We can check that this ran successfully with `ls`. Once we know that this successfully created our files, we run samtools to get our stats. To do this with one sample, we would run this code.
+We can check that this ran successfully with `ls`. Once we know that this successfully created our files, we run `samtools` to get our stats. To do this with one sample, we would run this code.
 ```
 samtools flagstat <samplename>_-sorted.bam > <samplename>-sorted.stats
 ```
