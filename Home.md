@@ -1,11 +1,17 @@
 Welcome to the EPP622_Exam2 wiki!
 
 This will cover
+
 -FastQc analysis
+
 -Skewer
+
 -Read mapping
+
 -Read grouping
+
 -Variant filtration
+
 so that we can identify high quality SNPs and indels against a reference genome.
 
 Before we get started, we will need to create a new directory for these analyses and navigate to it. 
